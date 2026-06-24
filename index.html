@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan - Agung & Apsa</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      /* ========================================================
+         BASE RESET & VARIABLES
+         ======================================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        background: #111;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      .title {
+        font-size: 48px;
+        margin-bottom: 25px;
+        color: #d4af37;
+        font-family: "Great Vibes", cursive;
+      }
+
+      .btn {
+        background: #d4af37;
+        color: #000;
+        text-decoration: none;
+        padding: 14px 35px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #fff;
+        color: #000;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+      }
+
+      section {
+        padding: 90px 20px;
+        text-align: center;
+      }
+
+      /* ========================================================
+         HERO SECTION
+         ======================================================== */
+      .hero {
+        height: 100vh;
+        background: url("img/pg.gedung.jpg") center center / cover no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .hero-content {
+        z-index: 2;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 75px;
+        margin-bottom: 10px;
+        color: #d4af37;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 18px;
+        margin-bottom: 5px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #ddd;
+      }
+
+      .hero .to-guest {
+        font-size: 14px;
+        color: #aaa;
+        text-transform: none;
+        letter-spacing: normal;
+        margin-top: 15px;
+        margin-bottom: 25px;
+      }
+
+      .hero .guest-name {
+        font-size: 20px;
+        color: #fff;
+        font-weight: 600;
+        display: block;
+        margin-top: 5px;
+      }
+
+      /* ========================================================
+         PEMBUKA / GREETING SECTION
+         ======================================================== */
+      .pembuka-text {
+        max-width: 750px;
+        margin: 0 auto;
+        line-height: 1.8;
+        font-size: 15px;
+        color: #ccc;
+      }
+
+      .pembuka-text .salam {
+        font-size: 18px;
+        font-weight: 600;
+        color: #d4af37;
+        margin-bottom: 15px;
+      }
+
+      .pembuka-text .kutipan {
+        font-style: italic;
+        margin-top: 25px;
+        color: #aaa;
+        border-left: 2px solid #d4af37;
+        padding-left: 15px;
+        text-align: justify;
+      }
+
+      /* ========================================================
+         MEMPELAI SECTION
+         ======================================================== */
+      .couple {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .card {
+        background: #1c1c1c;
+        padding: 35px 25px;
+        border-radius: 20px;
+        width: 320px;
+        border: 1px solid #2a2a2a;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #d4af37;
+        margin-bottom: 20px;
+      }
+
+      .card h3 {
+        color: #d4af37;
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        font-size: 14px;
+        color: #aaa;
+        line-height: 1.6;
+      }
+
+      /* ========================================================
+         DETAIL ACARA & COUNTDOWN
+         ======================================================== */
+      .event-box {
+        background: #1c1c1c;
+        max-width: 650px;
+        margin: auto;
+        padding: 40px 30px;
+        border-radius: 20px;
+        border: 1px solid #2a2a2a;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .event-box p {
+        margin: 6px 0;
+        font-size: 16px;
+        color: #ccc;
+      }
+
+      .event-box strong {
+        color: #d4af37;
+        font-size: 20px;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .event-divider {
+        border: 0;
+        border-top: 1px solid #333;
+        margin: 30px auto;
+        width: 60%;
+      }
+
+      .countdown-title {
+        font-size: 18px;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: #fff;
+        letter-spacing: 1px;
+      }
+
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .countdown-item {
+        background: #252525;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 10px;
+        min-width: 70px;
+      }
+
+      .countdown-number {
+        font-size: 24px;
+        font-weight: 600;
+        color: #d4af37;
+        display: block;
+      }
+
+      .countdown-label {
+        font-size: 11px;
+        color: #aaa;
+        text-transform: uppercase;
+      }
+
+      /* ========================================================
+         GALERI SECTION
+         ======================================================== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        border-radius: 15px;
+        height: 280px;
+        object-fit: cover;
+        border: 1px solid #2a2a2a;
+        transition: transform 0.4s ease;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      /* ========================================================
+         LOKASI SECTION
+         ======================================================== */
+      .map iframe {
+        width: 100%;
+        height: 400px;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ========================================================
+         HADIAH / AMPLOP DIGITAL
+         ======================================================== */
+      .gift {
+        background: #1c1c1c;
+        max-width: 750px;
+        margin: auto;
+        padding: 40px 30px;
+        border-radius: 20px;
+        border: 1px solid #2a2a2a;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .gift-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .bank,
+      .qris-box {
+        background: #252525;
+        padding: 25px 20px;
+        border-radius: 15px;
+        flex: 1;
+        min-width: 250px;
+        border: 1px solid #333;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .bank h3,
+      .qris-box h3 {
+        color: #d4af37;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .bank .acc-number {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin: 5px 0;
+        color: #fff;
+      }
+
+      .btn-copy {
+        background: transparent;
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        padding: 6px 15px;
+        font-size: 12px;
+        border-radius: 20px;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .btn-copy:hover {
+        background: #d4af37;
+        color: #000;
+      }
+
+      .qris-wrapper {
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        display: inline-block;
+      }
+
+      .qris-wrapper img {
+        width: 160px;
+        height: 160px;
+        display: block;
+        object-fit: contain;
+      }
+
+      /* ========================================================
+         AUDIO CONTROLLER STYLE
+         ======================================================== */
+      .audio-control {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: #d4af37;
+        color: #000;
+        border-radius: 50%;
+        display: none; /* Muncul setelah undangan dibuka */
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 9999;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        font-size: 20px;
+        transition: transform 0.3s ease;
+      }
+
+      .audio-control:hover {
+        transform: scale(1.1);
+      }
+
+      .rotating {
+        animation: spin 3s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ========================================================
+         FOOTER
+         ======================================================== */
+      footer {
+        background: #0a0a0a;
+        padding: 50px 20px;
+        text-align: center;
+        border-top: 1px solid #2a2a2a;
+      }
+
+      footer h3 {
+        font-family: "Great Vibes", cursive;
+        font-size: 38px;
+        color: #d4af37;
+        margin-bottom: 10px;
+      }
+
+      footer p {
+        font-size: 15px;
+        color: #aaa;
+        max-width: 500px;
+        margin: 0 auto 20px auto;
+        line-height: 1.6;
+      }
+
+      .footer-names {
+        font-family: "Great Vibes", cursive;
+        font-size: 28px;
+        color: #d4af37;
+      }
+
+      /* ========================================================
+         RESPONSIVE MEDIA QUERIES
+         ======================================================== */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 55px;
+        }
+        .title {
+          font-size: 38px;
+        }
+        section {
+          padding: 60px 15px;
+        }
+        .countdown-container {
+          gap: 8px;
+        }
+        .countdown-item {
+          min-width: 60px;
+          padding: 8px;
+        }
+        .countdown-number {
+          font-size: 18px;
+        }
+        .audio-control {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="weddingMusic" loop>
+      <source src="audio/musik.mp3" type="audio/mpeg" />
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div id="musicBtn" class="audio-control" onclick="toggleMusic()">🎵</div>
+
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content" data-aos="fade-down" data-aos-duration="1500">
+        <h1>Agung & Apsa</h1>
+        <p>Undangan Pernikahan</p>
+        <p class="to-guest">
+          Kepada Yth. Bapak/Ibu/Saudara/i:<br /><span class="guest-name"></span>
+        </p>
+        <a href="#pembuka" class="btn" onclick="startInvitation()"
+          >Buka Undangan</a
+        >
+      </div>
+    </section>
+
+    <section id="pembuka" style="background: #161616">
+      <div class="container" data-aos="fade-up" data-aos-duration="1200">
+        <div class="pembuka-text">
+          <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+          <p>
+            Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami
+            mengundang Bapak/Ibu/Saudara/i untuk menghadiri momen istimewa
+            ikatan suci pernikahan kami:
+          </p>
+          <p
+            class="kutipan"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+            data-aos-duration="1200"
+          >
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan
+            pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung
+            dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa
+            kasih dan sayang. Sungguh, pada yang demikian itu benar-benar
+            terdapat tanda-tanda bagi kaum yang berpikir." <br /><br />
+            <strong>— Ar-Rum: 21</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mempelai">
+      <div class="container">
+        <h2 class="title" data-aos="fade-up" data-aos-duration="1000">
+          Mempelai
+        </h2>
+        <div class="couple">
+          <div class="card" data-aos="fade-right" data-aos-duration="1200">
+            <img src="img/img2.png" alt="Mempelai Pria" />
+            <h3>Agung Tandi Sole</h3>
+            <p>Putra Ketiga dari<br />Bapak Ahmad & Ibu Siti</p>
+          </div>
+          <div class="card" data-aos="fade-left" data-aos-duration="1200">
+            <img src="img/imgacca.png" alt="Mempelai Wanita" />
+            <h3>Apsa, s.kom</h3>
+            <p>Putri Pertama dari<br />Bapak Sulham Saputra & Ibu Pariati</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="acara" style="background: #161616">
+      <div class="container">
+        <h2 class="title" data-aos="fade-up" data-aos-duration="1000">
+          Detail Acara
+        </h2>
+        <div class="event-box" data-aos="zoom-in" data-aos-duration="1200">
+          <p><strong>Akad Nikah</strong></p>
+          <p>Jumat, 26 Juli 2030</p>
+          <p>09.00 WITA</p>
+
+          <hr class="event-divider" />
+
+          <p><strong>Resepsi</strong></p>
+          <p>Jumat, 26 Juli 2030</p>
+          <p>11.00 WITA - Selesai</p>
+          <br />
+          <p style="color: #d4af37; font-weight: 600">
+            Gedung Merdeka Convention Hall Palopo (MCH)
+          </p>
+
+          <hr class="event-divider" />
+
+          <p class="countdown-title">Acara Akan Dimulai Dalam :</p>
+          <div class="countdown-container" id="countdown">
+            <div class="countdown-item">
+              <span class="countdown-number" id="days">00</span>
+              <span class="countdown-label">Hari</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="hours">00</span>
+              <span class="countdown-label">Jam</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="minutes">00</span>
+              <span class="countdown-label">Menit</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="seconds">00</span>
+              <span class="countdown-label">Detik</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="container">
+        <h2 class="title" data-aos="fade-up" data-aos-duration="1000">
+          Galeri Foto
+        </h2>
+        <div class="gallery">
+          <img
+            src="img/pw2.jpeg"
+            alt="Foto Prewedding 1"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          />
+          <img
+            src="img/pw1.avif"
+            alt="Foto Prewedding 2"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          />
+          <img
+            src="img/IMGA&A.png"
+            alt="Foto Prewedding 3"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          />
+          <img
+            src="img/pw3.png"
+            alt="Foto Prewedding 4"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="lokasi" style="background: #161616">
+      <div class="container" data-aos="fade-up" data-aos-duration="1200">
+        <h2 class="title">Lokasi Acara</h2>
+        <div class="map">
+          <iframe
+            src="https://maps.google.com/maps?q=Gedung%20Merdeka%20Convention%20Hall%20Palopo&t=&z=15&ie=UTF-8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <br /><br />
+        <a
+          class="btn"
+          href="https://maps.google.com/?q=Gedung+Merdeka+Convention+Hall+Palopo"
+          target="_blank"
+          >Buka Google Maps</a
+        >
+      </div>
+    </section>
+
+    <section id="hadiah">
+      <div class="container" data-aos="zoom-in" data-aos-duration="1200">
+        <h2 class="title">Amplop Digital</h2>
+        <div class="gift">
+          <p>
+            Doa restu Anda merupakan hadiah terindah bagi kami. Bagi Anda yang
+            ingin mengirimkan ungkapan tanda kasih, dapat menyalurkannya melalui
+            dompet digital atau rekening berikut:
+          </p>
+          <div class="gift-container">
+            <div class="bank">
+              <h3>Bank Mandiri</h3>
+              <p class="acc-number" id="rek-mandiri">1700018524813</p>
+              <p style="color: #aaa; font-size: 14px">a.n. Agung Tandi Sole</p>
+              <button
+                class="btn-copy"
+                onclick="copyToClipboard('rek-mandiri', this)"
+              >
+                Salin No. Rekening
+              </button>
+            </div>
+            <div class="bank">
+              <h3>Bank BRI</h3>
+              <p class="acc-number" id="rek-bri">803001022539531</p>
+              <p style="color: #aaa; font-size: 14px">a.n. Apsa</p>
+              <button
+                class="btn-copy"
+                onclick="copyToClipboard('rek-bri', this)"
+              >
+                Salin No. Rekening
+              </button>
+            </div>
+            <div class="qris-box">
+              <h3>QRIS Pasangan</h3>
+              <div class="qris-wrapper">
+                <img src="img/qrisaca.jpeg" alt="QRIS Agung & Apsa" />
+              </div>
+              <p style="color: #aaa; font-size: 14px; margin-top: 10px">
+                a.n. Agung & Apsa
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div data-aos="fade-up" data-aos-duration="1200">
+        <h3>Terima Kasih</h3>
+        <p>
+          Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya
+          yang tulus di hari bahagia ini.
+        </p>
+        <div class="footer-names">Agung & Acca</div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true,
+      });
+    </script>
+
+    <script>
+      const music = document.getElementById("weddingMusic");
+      const musicBtn = document.getElementById("musicBtn");
+
+      function startInvitation() {
+        music
+          .play()
+          .then(() => {
+            musicBtn.style.display = "flex";
+            musicBtn.classList.add("rotating");
+          })
+          .catch((err) => {
+            console.log(
+              "Autoplay dicegah browser, memerlukan interaksi manual: ",
+              err,
+            );
+            musicBtn.style.display = "flex";
+          });
+      }
+
+      function toggleMusic() {
+        if (music.paused) {
+          music.play();
+          musicBtn.innerText = "🎵";
+          musicBtn.classList.add("rotating");
+        } else {
+          music.pause();
+          musicBtn.innerText = "🔇";
+          musicBtn.classList.remove("rotating");
+        }
+      }
+
+      function copyToClipboard(idElement, button) {
+        const textToCopy = document.getElementById(idElement).innerText;
+        navigator.clipboard
+          .writeText(textToCopy)
+          .then(() => {
+            const originalText = button.innerText;
+            button.innerText = "Tersalin!";
+            button.style.backgroundColor = "#d4af37";
+            button.style.color = "#000";
+
+            setTimeout(() => {
+              button.innerText = originalText;
+              button.style.backgroundColor = "transparent";
+              button.style.color = "#d4af37";
+            }, 2000);
+          })
+          .catch((err) => {
+            console.error("Gagal menyalin text: ", err);
+          });
+      }
+    </script>
+
+    <script>
+      const weddingDate = new Date("2030-07-26T09:00:00").getTime();
+
+      const countdownInterval = setInterval(function () {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText =
+          days < 10 ? "0" + days : days;
+        document.getElementById("hours").innerText =
+          hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerText =
+          minutes < 10 ? "0" + minutes : minutes;
+        document.getElementById("seconds").innerText =
+          seconds < 10 ? "0" + seconds : seconds;
+
+        if (distance < 0) {
+          clearInterval(countdownInterval);
+          document.getElementById("countdown").innerHTML =
+            "<p style='color:#d4af37; font-weight:600;'>Acara Telah Dimulai!</p>";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
